@@ -1,9 +1,8 @@
+import { describe, expect, test } from 'bun:test';
 import { spawnSync } from 'node:child_process';
 import { readdir, readFile, utimes, writeFile } from 'node:fs/promises';
 import { hostname } from 'node:os';
 import { join } from 'node:path';
-
-import { describe, expect, test } from 'bun:test';
 
 import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
 import type { LockOwner } from '../../../types/storage.js';

@@ -1,6 +1,5 @@
-import { readdir } from 'node:fs/promises';
-
 import { describe, expect, test } from 'bun:test';
+import { readdir } from 'node:fs/promises';
 
 import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
 

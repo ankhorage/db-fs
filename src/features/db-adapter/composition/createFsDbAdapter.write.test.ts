@@ -1,7 +1,6 @@
+import { beforeEach, describe, expect, test } from 'bun:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { beforeEach, describe, expect, test } from 'bun:test';
 
 import type { DbFilter, DbRecord } from '@ankhorage/contracts/db';
 
