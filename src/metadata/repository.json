@@ -1,0 +1,7 @@
+{
+  "kind": "adapter",
+  "purpose": "Persist records in JSON files with atomic writes behind the @ankhorage/contracts DbAdapter interface.",
+  "schemaVersion": 1,
+  "summary": "Filesystem-backed JSON DbAdapter for the Ankhorage db contract.",
+  "title": "Ankhorage DB FS"
+}
