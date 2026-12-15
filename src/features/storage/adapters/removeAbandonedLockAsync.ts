@@ -33,9 +33,24 @@ export async function removeAbandonedLockAsync(lockPath: string): Promise<boolea
 
 /*** Remove a takeover guard whose owner crashed, so takeovers cannot be blocked forever. */
 async function removeAbandonedGuardAsync(guardPath: string): Promise<void> {
-  const guard = await readLockOwnerAsync(guardPath);
-  if (guard === undefined || !isLockOwnerGone(guard.owner)) return;
-  await releaseLockAsync(guardPath, guard.owner);
+  const observed = await readLockOwnerAsync(guardPath);
+  if (observed === undefined || !isLockOwnerGone(observed.owner)) return;
+
+  // Checking the owner and removing the guard are separate steps, so a second waiter could remove
+  // the same dead guard and a new guard could be taken in between. The removal is therefore
+  // claimed exclusively per dead guard, and the guard is removed only while it still holds the
+  // observed content: nothing but a claim holder removes a dead guard and nothing can take its
+  // place while it exists. If the claim is held elsewhere, the caller retries or times out.
+  const claimPath = `${guardPath}.${observed.owner.token}.reap`;
+  const claim = await createLockFileAsync(claimPath);
+  if (claim === undefined) return;
+  try {
+    const current = await readLockOwnerAsync(guardPath);
+    if (current?.content !== observed.content) return;
+    await rm(guardPath, { force: true });
+  } finally {
+    await releaseLockAsync(claimPath, claim);
+  }
 }
 
 /*** Return whether a path exists. */

@@ -8,6 +8,7 @@ import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
 import type { LockOwner } from '../../../types/storage.js';
 import { createLockFileAsync } from '../../storage/adapters/createLockFileAsync.js';
 import { releaseLockAsync } from '../../storage/adapters/releaseLockAsync.js';
+import { removeAbandonedLockAsync } from '../../storage/adapters/removeAbandonedLockAsync.js';
 
 import { createFsDbAdapter } from './createFsDbAdapter.js';
 import { codeOf, dataOf, useTestContext } from './testKit.test.js';
@@ -103,5 +104,52 @@ describe('abandoned locks', () => {
     results.forEach((result) => dataOf(result));
     expect(dataOf(await ctx.adapter.select({ table: 'tasks' }))).toHaveLength(4);
     expect(await readdir(ctx.directory)).toEqual(['tasks.json']);
+  });
+});
+
+describe('abandoned takeover guards', () => {
+  const guardName = 'tasks.json.lock.takeover';
+
+  /** Write the guard of a crashed takeover next to a lock whose owner is gone. */
+  async function writeAbandonedGuard(): Promise<string> {
+    const lockPath = await writeLock({ pid: deadPid() });
+    const guardPath = join(ctx.directory, guardName);
+    await writeFile(guardPath, JSON.stringify({ host: hostname(), pid: deadPid(), token: 'g' }));
+    return lockPath;
+  }
+
+  test('removes the guard of a crashed takeover and then takes over the lock', async () => {
+    const lockPath = await writeAbandonedGuard();
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(false);
+    expect(await readdir(ctx.directory)).toEqual(['tasks.json.lock']);
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(true);
+    expect(await readdir(ctx.directory)).toEqual([]);
+  });
+
+  test('never removes an abandoned guard while its removal is claimed by someone else', async () => {
+    const lockPath = await writeAbandonedGuard();
+    await writeFile(
+      join(ctx.directory, `${guardName}.g.reap`),
+      JSON.stringify({ host: hostname(), pid: process.pid, token: 'remover' }),
+    );
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(false);
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(false);
+    expect(await readdir(ctx.directory)).toContain(guardName);
+    expect(await readdir(ctx.directory)).toContain('tasks.json.lock');
+  });
+
+  test('never removes a live guard', async () => {
+    const lockPath = await writeLock({ pid: deadPid() });
+    const guardPath = join(ctx.directory, guardName);
+    await writeFile(guardPath, JSON.stringify({ host: hostname(), pid: process.pid, token: 'g' }));
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(false);
+    expect(JSON.parse(await readFile(guardPath, 'utf8'))).toMatchObject({ token: 'g' });
+  });
+
+  test('racing waiters free an abandoned guard and lock without leaving claims behind', async () => {
+    const lockPath = await writeAbandonedGuard();
+    await Promise.all(Array.from({ length: 6 }, () => removeAbandonedLockAsync(lockPath)));
+    expect(await removeAbandonedLockAsync(lockPath)).toBe(true);
+    expect(await readdir(ctx.directory)).toEqual([]);
   });
 });
