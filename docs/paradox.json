@@ -1,0 +1,3164 @@
+{
+  "packageName": "Ankhorage DB FS",
+  "packageId": "@ankhorage/db-fs",
+  "description": "Filesystem-backed JSON DbAdapter for the Ankhorage db contract.",
+  "purpose": "Persist records in JSON files with atomic writes behind the @ankhorage/contracts DbAdapter interface.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/db-fs",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/constants/errorCodes.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DB_FS_ERROR_CODES"
+      ]
+    },
+    {
+      "path": "src/constants/limits.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DEFAULT_ID_FIELD",
+        "DEFAULT_LOCK_TIMEOUT_MS"
+      ]
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "src/features/db-adapter/composition/testKit.test.ts",
+        "src/features/storage/adapters/createLockFileAsync.ts",
+        "src/features/storage/adapters/releaseLockAsync.ts",
+        "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "src/types/storage.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/records/application/deleteRecordsAsync.ts",
+        "src/features/records/application/findRecordByIdAsync.ts",
+        "src/features/records/application/insertRecordsAsync.ts",
+        "src/features/records/application/selectRecordsAsync.ts",
+        "src/features/records/application/updateRecordsAsync.ts",
+        "src/features/storage/adapters/createFsTableStore.ts",
+        "src/types/options.ts",
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "createFsDbAdapter"
+      ]
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/testKit.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      ],
+      "exports": [
+        "codeOf",
+        "dataOf",
+        "seedTasks",
+        "Task",
+        "TASKS",
+        "TestContext",
+        "titlesWhere",
+        "useTestContext"
+      ]
+    },
+    {
+      "path": "src/features/records/application/deleteRecordsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/records/domain/matchesFilters.ts",
+        "src/features/records/domain/resolveTableLocation.ts",
+        "src/features/records/domain/validateWriteFilters.ts",
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "deleteRecordsAsync"
+      ]
+    },
+    {
+      "path": "src/features/records/application/findRecordByIdAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/constants/limits.ts",
+        "src/features/records/domain/projectRecord.ts",
+        "src/features/records/domain/resolveTableLocation.ts",
+        "src/features/records/domain/validateSelectOptions.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "findRecordByIdAsync"
+      ]
+    },
+    {
+      "path": "src/features/records/application/insertRecordsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/constants/limits.ts",
+        "src/features/records/domain/findDuplicateId.ts",
+        "src/features/records/domain/normalizeRecord.ts",
+        "src/features/records/domain/resolveTableLocation.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "insertRecordsAsync"
+      ]
+    },
+    {
+      "path": "src/features/records/application/selectRecordsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/records/domain/createRecordComparator.ts",
+        "src/features/records/domain/matchesFilters.ts",
+        "src/features/records/domain/paginateRecords.ts",
+        "src/features/records/domain/projectRecord.ts",
+        "src/features/records/domain/resolveTableLocation.ts",
+        "src/features/records/domain/validateFilters.ts",
+        "src/features/records/domain/validateSelectOptions.ts",
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "selectRecordsAsync"
+      ]
+    },
+    {
+      "path": "src/features/records/application/updateRecordsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/constants/limits.ts",
+        "src/features/records/domain/findDuplicateId.ts",
+        "src/features/records/domain/matchesFilters.ts",
+        "src/features/records/domain/normalizeRecord.ts",
+        "src/features/records/domain/resolveTableLocation.ts",
+        "src/features/records/domain/validateWriteFilters.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "updateRecordsAsync"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/compareSortValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "compareSortValues"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/createRecordComparator.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/records/domain/compareSortValues.ts"
+      ],
+      "exports": [
+        "createRecordComparator"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/findDuplicateId.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/limits.ts"
+      ],
+      "exports": [
+        "findDuplicateId"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/matchesFilter.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "matchesFilter"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/matchesFilters.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/records/domain/matchesFilter.ts"
+      ],
+      "exports": [
+        "matchesFilters"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/normalizeRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "normalizeRecord"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/paginateRecords.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "paginateRecords"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/projectRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "projectRecord"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/resolveTableLocation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "resolveTableLocation"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/validateFilters.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "validateFilters"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/validateSelectOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "validateSelectOptions"
+      ]
+    },
+    {
+      "path": "src/features/records/domain/validateWriteFilters.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/records/domain/validateFilters.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "validateWriteFilters"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/acquireTableLockAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/storage/adapters/createLockFileAsync.ts",
+        "src/features/storage/adapters/releaseLockAsync.ts",
+        "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "acquireTableLockAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/createFsTableStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/constants/limits.ts",
+        "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "src/features/storage/adapters/readTableFileAsync.ts",
+        "src/features/storage/adapters/resolveTableFilePath.ts",
+        "src/types/options.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "createFsTableStore"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/createLockFileAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "createLockFileAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/isLockOwnerGone.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "isLockOwnerGone"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/readLockOwnerAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "readLockOwnerAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/readTableFileAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/types/storage.ts",
+        "src/utils/dbFailure.ts"
+      ],
+      "exports": [
+        "readTableFileAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/releaseLockAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "releaseLockAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/storage/adapters/createLockFileAsync.ts",
+        "src/features/storage/adapters/isLockOwnerGone.ts",
+        "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "src/features/storage/adapters/releaseLockAsync.ts"
+      ],
+      "exports": [
+        "removeAbandonedLockAsync"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/resolveTableFilePath.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "resolveTableFilePath"
+      ]
+    },
+    {
+      "path": "src/index.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createFsDbAdapter",
+        "DB_FS_ERROR_CODES",
+        "FsDbAdapterOptions"
+      ]
+    },
+    {
+      "path": "src/types/options.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "FsDbAdapterOptions"
+      ]
+    },
+    {
+      "path": "src/types/storage.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DbFailure",
+        "LockOwner",
+        "TableLocation",
+        "TableMutation",
+        "TableResult",
+        "TableStore"
+      ]
+    },
+    {
+      "path": "src/utils/dbFailure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/storage.ts"
+      ],
+      "exports": [
+        "dbFailure"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createFsDbAdapter",
+      "title": "Filesystem DbAdapter",
+      "description": "Create a `DbAdapter` that persists every table as a JSON file inside a directory.\n\nReads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its\nchange to the freshly read table and replaces the file atomically, so concurrent writers from\nthis or other processes never lose each other's updates. A held lock never expires by time alone and is released only by\nits owner; the lock of a crashed process on the same host is taken over only when the process is\nprovably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.\n\nCapabilities: `returning` is supported because every write returns the affected records.\n`transactions` and `realtime` are not supported and are therefore not declared.\n\nContract decisions: filters are combined with AND on top-level fields; `update` and `delete`\nrequire at least one filter; `insert` rejects a record whose `id` already exists; ordering by\nnulls and missing fields places them last in ascending order.",
+      "isReadme": true,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "FsDbAdapterOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: FsDbAdapterOptions) => DbAdapter",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "FsDbAdapterOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "DbAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DB_FS_ERROR_CODES",
+      "title": null,
+      "description": "Stable error codes reported in `DbAdapterError.code` by the filesystem adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/errorCodes.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/errorCodes.ts",
+        "line": 2,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FsDbAdapterOptions",
+      "title": null,
+      "description": "Configuration of the filesystem-backed `DbAdapter`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/options.ts",
+      "sourceLocation": {
+        "filePath": "src/types/options.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "directory",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "lockTimeoutMs",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "writeLock",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "deadPid",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeAbandonedGuard",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "line": 114,
+        "column": 3
+      }
+    },
+    {
+      "name": "count",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "line": 66,
+        "column": 11
+      }
+    },
+    {
+      "name": "createFsDbAdapter",
+      "description": "Create a `DbAdapter` that persists every table as a JSON file inside a directory.\n\nReads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its\nchange to the freshly read table and replaces the file atomically, so concurrent writers from\nthis or other processes never lose each other's updates. A held lock never expires by time alone and is released only by\nits owner; the lock of a crashed process on the same host is taken over only when the process is\nprovably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.\n\nCapabilities: `returning` is supported because every write returns the affected records.\n`transactions` and `realtime` are not supported and are therefore not declared.\n\nContract decisions: filters are combined with AND on top-level fields; `update` and `delete`\nrequire at least one filter; `insert` rejects a record whose `id` already exists; ordering by\nnulls and missing fields places them last in ascending order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "toRecordsResult",
+      "description": "Expose stored JSON records as the record type the caller chose; the file holds no type information.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "toRecordResult",
+      "description": "Expose one stored JSON record, or `null`, as the record type the caller chose.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "useTestContext",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/testKit.test.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "dataOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/testKit.test.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "codeOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/testKit.test.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "seedTasks",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/testKit.test.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "titlesWhere",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/testKit.test.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "deleteRecordsAsync",
+      "description": "Remove every matching record in one atomic write and return the removed records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/application/deleteRecordsAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "findRecordByIdAsync",
+      "description": "Find the first record whose id field strictly equals the id (`1` and `\"1\"` differ), or `null`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/application/findRecordByIdAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "insertRecordsAsync",
+      "description": "Append one or many records in a single atomic write and return them as stored.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/application/insertRecordsAsync.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectRecordsAsync",
+      "description": "Select records of a table: filter, then sort, then paginate, then project columns.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/application/selectRecordsAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateRecordsAsync",
+      "description": "Merge values into every matching record in one atomic write and return the updated records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/application/updateRecordsAsync.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareSortValues",
+      "description": "Order two field values ascending: numbers, strings, booleans, other JSON; null and missing last.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/compareSortValues.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "rankOf",
+      "description": "Rank a value's type group for cross-type ordering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/compareSortValues.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecordComparator",
+      "description": "Build a record comparator for prioritized sort fields; descending reverses the whole order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/createRecordComparator.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDuplicateId",
+      "description": "Return the first `id` value that appears on more than one record, or `undefined` when all are unique.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/findDuplicateId.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesFilter",
+      "description": "Return whether one record satisfies one filter; a missing field never equals a value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/matchesFilter.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareOrdered",
+      "description": "Apply an ordering test only when both sides are numbers or both are strings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/matchesFilter.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "containsValue",
+      "description": "Match a substring in text fields and an element in array fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/matchesFilter.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesFilters",
+      "description": "Return whether a record satisfies every filter; an empty list matches all records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/matchesFilters.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeRecord",
+      "description": "Validate that a value is a JSON-representable record and return it without `undefined` fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/normalizeRecord.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "toJsonObject",
+      "description": "Convert a plain object's defined fields to JSON form, or report that one of them is not JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/normalizeRecord.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "toJsonValue",
+      "description": "Convert a nested value to its JSON form; nested `undefined` is not representable in arrays.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/normalizeRecord.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPlainObject",
+      "description": "Return whether a value is an object literal or null-prototype object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/normalizeRecord.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "paginateRecords",
+      "description": "Skip `offset` records, then keep at most `limit` records when a limit is given.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/paginateRecords.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectRecord",
+      "description": "Keep only the requested columns that exist on the record; no columns keeps the full record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/projectRecord.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTableLocation",
+      "description": "Validate table and schema names so they can only ever address one file inside the data directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/resolveTableLocation.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateFilters",
+      "description": "Return the first contract violation in a filter list, or `undefined` when every filter is valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateFilters.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeFilterProblem",
+      "description": "Describe why one filter is invalid, or return `undefined` when it is valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateFilters.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Wrap a validation message as an invalid-input failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateFilters.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSelectOptions",
+      "description": "Return the first contract violation in columns, sort or page, or `undefined` when all are valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateSelectOptions.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeColumnsProblem",
+      "description": "Describe why a column selection is invalid, or return `undefined`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateSelectOptions.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeSortProblem",
+      "description": "Describe why a sort list is invalid, or return `undefined`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateSelectOptions.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "describePageProblem",
+      "description": "Describe why a page is invalid, or return `undefined`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateSelectOptions.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateWriteFilters",
+      "description": "Return the first violation of a write's filters, or `undefined`. A write needs at least one filter so that an accidental empty filter list cannot rewrite or wipe the whole table.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/records/domain/validateWriteFilters.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "acquireTableLockAsync",
+      "description": "Take the exclusive writer lock of a table file, waiting for other writers up to the timeout. A held lock never expires by time alone; only the lock of a provably gone process is taken over.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "attemptAsync",
+      "description": "Create the lock file exclusively; on contention take over an abandoned lock, otherwise back off and retry until the deadline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFsTableStore",
+      "description": "Create the filesystem table store: one JSON file per table, replaced atomically under a writer lock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createFsTableStore.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLockFileAsync",
+      "description": "Create a lock file with this process as owner; return the owner, or `undefined` when the lock already exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExistsError",
+      "description": "Return whether an error reports that the file already exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLockOwnerGone",
+      "description": "Return whether the owner is provably gone: same host and no process with its pid exists. Anything uncertain counts as alive.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/isLockOwnerGone.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLockOwnerAsync",
+      "description": "Read the owner record of a lock file; `undefined` when the file is missing or not a valid owner record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseJson",
+      "description": "Parse JSON text, returning `undefined` for invalid JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "readTableFileAsync",
+      "description": "Read a table file as a record list; a missing file is an empty table and bad content is corrupt.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseTable",
+      "description": "Parse the file content, which must be a JSON array of records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseJson",
+      "description": "Parse JSON text, returning `undefined` for invalid JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "releaseLockAsync",
+      "description": "Remove a lock file only while it still names the given owner, so a foreign lock is never removed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeAbandonedLockAsync",
+      "description": "Remove the lock of an owner that is provably gone; return whether the lock is now free to take.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeAbandonedGuardAsync",
+      "description": "Remove a takeover guard whose owner crashed, so takeovers cannot be blocked forever.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "existsAsync",
+      "description": "Return whether a path exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTableFilePath",
+      "description": "Map a validated table location to its JSON file below the data directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/resolveTableFilePath.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "dbFailure",
+      "description": "Build a failed result with a stable code, a message and an optional underlying cause.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/dbFailure.ts",
+        "line": 4,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createFsDbAdapter",
+      "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+      "symbolName": "createFsDbAdapter",
+      "description": "Create a `DbAdapter` that persists every table as a JSON file inside a directory.\n\nReads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its\nchange to the freshly read table and replaces the file atomically, so concurrent writers from\nthis or other processes never lose each other's updates. A held lock never expires by time alone and is released only by\nits owner; the lock of a crashed process on the same host is taken over only when the process is\nprovably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.\n\nCapabilities: `returning` is supported because every write returns the affected records.\n`transactions` and `realtime` are not supported and are therefore not declared.\n\nContract decisions: filters are combined with AND on top-level fields; `update` and `delete`\nrequire at least one filter; `insert` rejects a record whose `id` already exists; ordering by\nnulls and missing fields places them last in ascending order.",
+      "isReadme": true
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/options.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/utils/dbFailure.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/utils/dbFailure.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/types/options.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/records/application/deleteRecordsAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/records/application/insertRecordsAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/records/application/selectRecordsAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/records/application/updateRecordsAsync.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "toPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "toPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/deleteRecordsAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/deleteRecordsAsync.ts",
+        "toPath": "src/features/records/domain/matchesFilters.ts",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/deleteRecordsAsync.ts",
+        "toPath": "src/features/records/domain/resolveTableLocation.ts",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/deleteRecordsAsync.ts",
+        "toPath": "src/features/records/domain/validateWriteFilters.ts",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/features/records/domain/projectRecord.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/features/records/domain/resolveTableLocation.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/findRecordByIdAsync.ts",
+        "toPath": "src/features/records/domain/validateSelectOptions.ts",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/features/records/domain/findDuplicateId.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/features/records/domain/normalizeRecord.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/insertRecordsAsync.ts",
+        "toPath": "src/features/records/domain/resolveTableLocation.ts",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/createRecordComparator.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/matchesFilters.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/paginateRecords.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/projectRecord.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/resolveTableLocation.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/validateFilters.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/selectRecordsAsync.ts",
+        "toPath": "src/features/records/domain/validateSelectOptions.ts",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/features/records/domain/findDuplicateId.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/features/records/domain/matchesFilters.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/features/records/domain/normalizeRecord.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/features/records/domain/resolveTableLocation.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/application/updateRecordsAsync.ts",
+        "toPath": "src/features/records/domain/validateWriteFilters.ts",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/createRecordComparator.ts",
+        "toPath": "src/features/records/domain/compareSortValues.ts",
+        "sourcePath": "src/features/records/domain/createRecordComparator.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/findDuplicateId.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/records/domain/findDuplicateId.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/matchesFilters.ts",
+        "toPath": "src/features/records/domain/matchesFilter.ts",
+        "sourcePath": "src/features/records/domain/matchesFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/normalizeRecord.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/normalizeRecord.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/normalizeRecord.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/resolveTableLocation.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/domain/resolveTableLocation.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/resolveTableLocation.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/domain/resolveTableLocation.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/resolveTableLocation.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/domain/resolveTableLocation.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateFilters.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateFilters.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateFilters.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateSelectOptions.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateSelectOptions.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateSelectOptions.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateWriteFilters.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateWriteFilters.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateWriteFilters.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromPath": "src/features/records/domain/validateWriteFilters.ts",
+        "toPath": "src/features/records/domain/validateFilters.ts",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "toPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/types/options.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/features/storage/adapters/acquireTableLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createFsTableStore.ts",
+        "toPath": "src/features/storage/adapters/resolveTableFilePath.ts",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/isLockOwnerGone.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/isLockOwnerGone.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/readLockOwnerAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "toPath": "src/utils/dbFailure.ts",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/releaseLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "toPath": "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "sourcePath": "src/features/storage/adapters/releaseLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "toPath": "src/features/storage/adapters/createLockFileAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "toPath": "src/features/storage/adapters/isLockOwnerGone.ts",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "toPath": "src/features/storage/adapters/readLockOwnerAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/removeAbandonedLockAsync.ts",
+        "toPath": "src/features/storage/adapters/releaseLockAsync.ts",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/resolveTableFilePath.ts",
+        "toPath": "src/types/storage.ts",
+        "sourcePath": "src/features/storage/adapters/resolveTableFilePath.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "createFsDbAdapter",
+        "callExpression": "createFsDbAdapter",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.concurrency.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "seedTasks",
+        "callExpression": "seedTasks",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "titlesWhere",
+        "callExpression": "titlesWhere",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.filters.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeLock",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeLock",
+        "toSymbol": "hostname",
+        "callExpression": "hostname",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeLock",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "deadPid",
+        "toSymbol": "spawnSync",
+        "callExpression": "spawnSync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "writeLock",
+        "callExpression": "writeLock",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "utimes",
+        "callExpression": "utimes",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "createFsDbAdapter",
+        "callExpression": "createFsDbAdapter",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "createLockFileAsync",
+        "callExpression": "createLockFileAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "releaseLockAsync",
+        "callExpression": "releaseLockAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "deadPid",
+        "callExpression": "deadPid",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeAbandonedGuard",
+        "toSymbol": "writeLock",
+        "callExpression": "writeLock",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeAbandonedGuard",
+        "toSymbol": "deadPid",
+        "callExpression": "deadPid",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeAbandonedGuard",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeAbandonedGuard",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "writeAbandonedGuard",
+        "toSymbol": "hostname",
+        "callExpression": "hostname",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "writeAbandonedGuard",
+        "callExpression": "writeAbandonedGuard",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "removeAbandonedLockAsync",
+        "callExpression": "removeAbandonedLockAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts",
+        "toSymbol": "hostname",
+        "callExpression": "hostname",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "seedTasks",
+        "callExpression": "seedTasks",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "titlesWhere",
+        "callExpression": "titlesWhere",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "count",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "count",
+        "callExpression": "count",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.query.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "seedTasks",
+        "callExpression": "seedTasks",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromSymbol": "createFsDbAdapter",
+        "toSymbol": "createFsTableStore",
+        "callExpression": "createFsTableStore",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "delete",
+        "toSymbol": "toRecordsResult",
+        "callExpression": "toRecordsResult",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "delete",
+        "toSymbol": "deleteRecordsAsync",
+        "callExpression": "deleteRecordsAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "findById",
+        "toSymbol": "toRecordResult",
+        "callExpression": "toRecordResult",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "findById",
+        "toSymbol": "findRecordByIdAsync",
+        "callExpression": "findRecordByIdAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "insert",
+        "toSymbol": "toRecordsResult",
+        "callExpression": "toRecordsResult",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "insert",
+        "toSymbol": "insertRecordsAsync",
+        "callExpression": "insertRecordsAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "select",
+        "toSymbol": "toRecordsResult",
+        "callExpression": "toRecordsResult",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "select",
+        "toSymbol": "selectRecordsAsync",
+        "callExpression": "selectRecordsAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "update",
+        "toSymbol": "toRecordsResult",
+        "callExpression": "toRecordsResult",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "update",
+        "toSymbol": "updateRecordsAsync",
+        "callExpression": "updateRecordsAsync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "seedTasks",
+        "callExpression": "seedTasks",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.write.test.ts"
+      },
+      {
+        "fromSymbol": "useTestContext",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/testKit.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/testKit.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/testKit.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/testKit.test.ts",
+        "toSymbol": "createFsDbAdapter",
+        "callExpression": "createFsDbAdapter",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "useTestContext",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/testKit.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "seedTasks",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "titlesWhere",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/testKit.test.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordsAsync",
+        "toSymbol": "resolveTableLocation",
+        "callExpression": "resolveTableLocation",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordsAsync",
+        "toSymbol": "validateWriteFilters",
+        "callExpression": "validateWriteFilters",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordsAsync",
+        "toSymbol": "mutateTableAsync",
+        "callExpression": "store.mutateTableAsync",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/deleteRecordsAsync.ts",
+        "toSymbol": "matchesFilters",
+        "callExpression": "matchesFilters",
+        "sourcePath": "src/features/records/application/deleteRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "findRecordByIdAsync",
+        "toSymbol": "resolveTableLocation",
+        "callExpression": "resolveTableLocation",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "findRecordByIdAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "findRecordByIdAsync",
+        "toSymbol": "validateSelectOptions",
+        "callExpression": "validateSelectOptions",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "findRecordByIdAsync",
+        "toSymbol": "readTableAsync",
+        "callExpression": "store.readTableAsync",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/findRecordByIdAsync.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "findRecordByIdAsync",
+        "toSymbol": "projectRecord",
+        "callExpression": "projectRecord",
+        "sourcePath": "src/features/records/application/findRecordByIdAsync.ts"
+      },
+      {
+        "fromSymbol": "insertRecordsAsync",
+        "toSymbol": "resolveTableLocation",
+        "callExpression": "resolveTableLocation",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "insertRecordsAsync",
+        "toSymbol": "mutateTableAsync",
+        "callExpression": "store.mutateTableAsync",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/insertRecordsAsync.ts",
+        "toSymbol": "findDuplicateId",
+        "callExpression": "findDuplicateId",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/insertRecordsAsync.ts",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/application/insertRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "resolveTableLocation",
+        "callExpression": "resolveTableLocation",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "validateFilters",
+        "callExpression": "validateFilters",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "validateSelectOptions",
+        "callExpression": "validateSelectOptions",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "readTableAsync",
+        "callExpression": "store.readTableAsync",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/selectRecordsAsync.ts",
+        "toSymbol": "matchesFilters",
+        "callExpression": "matchesFilters",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "createRecordComparator",
+        "callExpression": "createRecordComparator",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectRecordsAsync",
+        "toSymbol": "paginateRecords",
+        "callExpression": "paginateRecords",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/selectRecordsAsync.ts",
+        "toSymbol": "projectRecord",
+        "callExpression": "projectRecord",
+        "sourcePath": "src/features/records/application/selectRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRecordsAsync",
+        "toSymbol": "resolveTableLocation",
+        "callExpression": "resolveTableLocation",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRecordsAsync",
+        "toSymbol": "validateWriteFilters",
+        "callExpression": "validateWriteFilters",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRecordsAsync",
+        "toSymbol": "normalizeRecord",
+        "callExpression": "normalizeRecord",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRecordsAsync",
+        "toSymbol": "mutateTableAsync",
+        "callExpression": "store.mutateTableAsync",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/updateRecordsAsync.ts",
+        "toSymbol": "matchesFilters",
+        "callExpression": "matchesFilters",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/updateRecordsAsync.ts",
+        "toSymbol": "findDuplicateId",
+        "callExpression": "findDuplicateId",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/application/updateRecordsAsync.ts",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/application/updateRecordsAsync.ts"
+      },
+      {
+        "fromSymbol": "compareSortValues",
+        "toSymbol": "rankOf",
+        "callExpression": "rankOf",
+        "sourcePath": "src/features/records/domain/compareSortValues.ts"
+      },
+      {
+        "fromSymbol": "createRecordComparator",
+        "toSymbol": "chainComparators",
+        "callExpression": "chainComparators",
+        "sourcePath": "src/features/records/domain/createRecordComparator.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/createRecordComparator.ts",
+        "toSymbol": "compareSortValues",
+        "callExpression": "compareSortValues",
+        "sourcePath": "src/features/records/domain/createRecordComparator.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/createRecordComparator.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/records/domain/createRecordComparator.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/findDuplicateId.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/records/domain/findDuplicateId.ts"
+      },
+      {
+        "fromSymbol": "matchesFilter",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "matchesFilter",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "matchesFilter",
+        "toSymbol": "compareOrdered",
+        "callExpression": "compareOrdered",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/matchesFilter.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "matchesFilter",
+        "toSymbol": "containsValue",
+        "callExpression": "containsValue",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "compareOrdered",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/records/domain/matchesFilter.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/matchesFilters.ts",
+        "toSymbol": "matchesFilter",
+        "callExpression": "matchesFilter",
+        "sourcePath": "src/features/records/domain/matchesFilters.ts"
+      },
+      {
+        "fromSymbol": "normalizeRecord",
+        "toSymbol": "isPlainObject",
+        "callExpression": "isPlainObject",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "normalizeRecord",
+        "toSymbol": "toJsonObject",
+        "callExpression": "toJsonObject",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "normalizeRecord",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/normalizeRecord.ts",
+        "toSymbol": "toJsonValue",
+        "callExpression": "toJsonValue",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "toJsonValue",
+        "toSymbol": "isPlainObject",
+        "callExpression": "isPlainObject",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "toJsonValue",
+        "toSymbol": "toJsonObject",
+        "callExpression": "toJsonObject",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "isPlainObject",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/records/domain/normalizeRecord.ts"
+      },
+      {
+        "fromSymbol": "resolveTableLocation",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/domain/resolveTableLocation.ts"
+      },
+      {
+        "fromSymbol": "validateFilters",
+        "toSymbol": "invalid",
+        "callExpression": "invalid",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromSymbol": "describeFilterProblem",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromSymbol": "invalid",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/domain/validateFilters.ts"
+      },
+      {
+        "fromSymbol": "validateSelectOptions",
+        "toSymbol": "describeColumnsProblem",
+        "callExpression": "describeColumnsProblem",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "validateSelectOptions",
+        "toSymbol": "describeSortProblem",
+        "callExpression": "describeSortProblem",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "validateSelectOptions",
+        "toSymbol": "describePageProblem",
+        "callExpression": "describePageProblem",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "validateSelectOptions",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/records/domain/validateSelectOptions.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "describePageProblem",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/records/domain/validateSelectOptions.ts"
+      },
+      {
+        "fromSymbol": "validateWriteFilters",
+        "toSymbol": "validateFilters",
+        "callExpression": "validateFilters",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromSymbol": "validateWriteFilters",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/records/domain/validateWriteFilters.ts"
+      },
+      {
+        "fromSymbol": "acquireTableLockAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "acquireTableLockAsync",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "acquireTableLockAsync",
+        "toSymbol": "attemptAsync",
+        "callExpression": "attemptAsync",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "acquireTableLockAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "acquireTableLockAsync",
+        "toSymbol": "toErrorMessage",
+        "callExpression": "toErrorMessage",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "attemptAsync",
+        "toSymbol": "createLockFileAsync",
+        "callExpression": "createLockFileAsync",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "data",
+        "toSymbol": "releaseLockAsync",
+        "callExpression": "releaseLockAsync",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "attemptAsync",
+        "toSymbol": "removeAbandonedLockAsync",
+        "callExpression": "removeAbandonedLockAsync",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "attemptAsync",
+        "toSymbol": "attemptAsync",
+        "callExpression": "attemptAsync",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "attemptAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "attemptAsync",
+        "toSymbol": "delay",
+        "callExpression": "delay",
+        "sourcePath": "src/features/storage/adapters/acquireTableLockAsync.ts"
+      },
+      {
+        "fromSymbol": "createFsTableStore",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "readTableAsync",
+        "toSymbol": "readTableFileAsync",
+        "callExpression": "readTableFileAsync",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "readTableAsync",
+        "toSymbol": "resolveTableFilePath",
+        "callExpression": "resolveTableFilePath",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "resolveTableFilePath",
+        "callExpression": "resolveTableFilePath",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "acquireTableLockAsync",
+        "callExpression": "acquireTableLockAsync",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "readTableFileAsync",
+        "callExpression": "readTableFileAsync",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "mutation",
+        "callExpression": "mutation",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "writeJsonFileAtomic",
+        "callExpression": "writeJsonFileAtomic",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "toErrorMessage",
+        "callExpression": "toErrorMessage",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "mutateTableAsync",
+        "toSymbol": "data",
+        "callExpression": "lockResult.data",
+        "sourcePath": "src/features/storage/adapters/createFsTableStore.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "hostname",
+        "callExpression": "hostname",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "randomUUID",
+        "callExpression": "randomUUID",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "link",
+        "callExpression": "link",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "isExistsError",
+        "callExpression": "isExistsError",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "createLockFileAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/createLockFileAsync.ts"
+      },
+      {
+        "fromSymbol": "isLockOwnerGone",
+        "toSymbol": "hostname",
+        "callExpression": "hostname",
+        "sourcePath": "src/features/storage/adapters/isLockOwnerGone.ts"
+      },
+      {
+        "fromSymbol": "readLockOwnerAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/readLockOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "readLockOwnerAsync",
+        "toSymbol": "parseJson",
+        "callExpression": "parseJson",
+        "sourcePath": "src/features/storage/adapters/readLockOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "readLockOwnerAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/storage/adapters/readLockOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "toErrorMessage",
+        "callExpression": "toErrorMessage",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "parseTable",
+        "callExpression": "parseTable",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "parseTable",
+        "toSymbol": "parseJson",
+        "callExpression": "parseJson",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "parseTable",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "releaseLockAsync",
+        "toSymbol": "readLockOwnerAsync",
+        "callExpression": "readLockOwnerAsync",
+        "sourcePath": "src/features/storage/adapters/releaseLockAsync.ts"
+      },
+      {
+        "fromSymbol": "releaseLockAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/releaseLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "readLockOwnerAsync",
+        "callExpression": "readLockOwnerAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "existsAsync",
+        "callExpression": "existsAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "isLockOwnerGone",
+        "callExpression": "isLockOwnerGone",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "createLockFileAsync",
+        "callExpression": "createLockFileAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "removeAbandonedGuardAsync",
+        "callExpression": "removeAbandonedGuardAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedLockAsync",
+        "toSymbol": "releaseLockAsync",
+        "callExpression": "releaseLockAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedGuardAsync",
+        "toSymbol": "readLockOwnerAsync",
+        "callExpression": "readLockOwnerAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedGuardAsync",
+        "toSymbol": "isLockOwnerGone",
+        "callExpression": "isLockOwnerGone",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedGuardAsync",
+        "toSymbol": "createLockFileAsync",
+        "callExpression": "createLockFileAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedGuardAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "removeAbandonedGuardAsync",
+        "toSymbol": "releaseLockAsync",
+        "callExpression": "releaseLockAsync",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "existsAsync",
+        "toSymbol": "access",
+        "callExpression": "access",
+        "sourcePath": "src/features/storage/adapters/removeAbandonedLockAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveTableFilePath",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/storage/adapters/resolveTableFilePath.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createFsDbAdapter",
+        "toType": "DbAdapter",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "createFsDbAdapter",
+        "toType": "FsDbAdapterOptions",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

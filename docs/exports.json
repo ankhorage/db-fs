@@ -1,0 +1,99 @@
+[
+  {
+    "name": "createFsDbAdapter",
+    "title": "Filesystem DbAdapter",
+    "description": "Create a `DbAdapter` that persists every table as a JSON file inside a directory.\n\nReads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its\nchange to the freshly read table and replaces the file atomically, so concurrent writers from\nthis or other processes never lose each other's updates. A held lock never expires by time alone and is released only by\nits owner; the lock of a crashed process on the same host is taken over only when the process is\nprovably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.\n\nCapabilities: `returning` is supported because every write returns the affected records.\n`transactions` and `realtime` are not supported and are therefore not declared.\n\nContract decisions: filters are combined with AND on top-level fields; `update` and `delete`\nrequire at least one filter; `insert` rejects a record whose `id` already exists; ordering by\nnulls and missing fields places them last in ascending order.",
+    "isReadme": true,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "FsDbAdapterOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options: FsDbAdapterOptions) => DbAdapter",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "FsDbAdapterOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DbAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DB_FS_ERROR_CODES",
+    "title": null,
+    "description": "Stable error codes reported in `DbAdapterError.code` by the filesystem adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/errorCodes.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/errorCodes.ts",
+      "line": 2,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "FsDbAdapterOptions",
+    "title": null,
+    "description": "Configuration of the filesystem-backed `DbAdapter`.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/options.ts",
+    "sourceLocation": {
+      "filePath": "src/types/options.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "directory",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lockTimeoutMs",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  }
+]

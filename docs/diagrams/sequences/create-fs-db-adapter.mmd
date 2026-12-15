@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_createFsDbAdapter as createFsDbAdapter
+  participant participant_createFsTableStore as createFsTableStore
+  participant participant_resolve as resolve
+  participant_createFsDbAdapter->>participant_createFsTableStore: createFsTableStore()
+  participant_createFsTableStore->>participant_resolve: resolve()
+  participant_resolve-->>participant_createFsTableStore: return
+  participant_createFsTableStore-->>participant_createFsDbAdapter: return
