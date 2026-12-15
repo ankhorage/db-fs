@@ -33,7 +33,9 @@ function toJsonValue(value: unknown): unknown {
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
   if (typeof value === 'number') return Number.isFinite(value) ? value : NOT_JSON;
   if (Array.isArray(value)) {
-    const items = value.map(toJsonValue);
+    // `Array.from` visits holes of sparse arrays as `undefined`, so they are rejected like explicit
+    // `undefined` instead of persisting as `null` while the caller's value keeps the hole.
+    const items = Array.from(value, toJsonValue);
     return items.includes(NOT_JSON) ? NOT_JSON : items;
   }
   return isPlainObject(value) ? toJsonObject(value) : NOT_JSON;

@@ -13,7 +13,9 @@ import { createFsTableStore } from '../../storage/adapters/createFsTableStore.js
 
 Reads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its
 change to the freshly read table and replaces the file atomically, so concurrent writers from
-this or other processes never lose each other's updates.
+this or other processes never lose each other's updates. A held lock never expires by time alone and is released only by
+its owner; the lock of a crashed process on the same host is taken over only when the process is
+provably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.
 
 Capabilities: `returning` is supported because every write returns the affected records.
 `transactions` and `realtime` are not supported and are therefore not declared.

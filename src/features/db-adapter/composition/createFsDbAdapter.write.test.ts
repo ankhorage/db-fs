@@ -30,6 +30,23 @@ describe('insert and select', () => {
     expect(file).toEqual([TASKS[0]]);
   });
 
+  test('rejects sparse arrays instead of persisting holes as null', async () => {
+    // eslint-disable-next-line no-sparse-arrays -- the hole is the input under test
+    const sparse = [1, , 3];
+    expect(
+      codeOf(await ctx.adapter.insert({ table: 'tasks', values: { id: 1, tags: sparse } })),
+    ).toBe(DB_FS_ERROR_CODES.invalidInput);
+    expect(dataOf(await ctx.adapter.select({ table: 'tasks' }))).toEqual([]);
+  });
+
+  test('returns dense arrays exactly as persisted', async () => {
+    const inserted = dataOf(
+      await ctx.adapter.insert({ table: 'tasks', values: { id: 1, tags: [1, null, [2]] } }),
+    );
+    const file: unknown = JSON.parse(await readFile(join(ctx.directory, 'tasks.json'), 'utf8'));
+    expect(file).toEqual(inserted);
+  });
+
   test('inserts many records in order and drops undefined fields', async () => {
     const inserted = dataOf(
       await ctx.adapter.insert({ table: 'tasks', values: [{ a: 1, b: undefined }, { a: 2 }] }),

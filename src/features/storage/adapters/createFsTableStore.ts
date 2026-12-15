@@ -4,7 +4,7 @@ import { toErrorMessage } from '@ankhorage/utility/error';
 import { writeJsonFileAtomic } from '@ankhorage/utility/node/fs';
 
 import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
-import { DEFAULT_LOCK_STALE_MS, DEFAULT_LOCK_TIMEOUT_MS } from '../../../constants/limits.js';
+import { DEFAULT_LOCK_TIMEOUT_MS } from '../../../constants/limits.js';
 import type { FsDbAdapterOptions } from '../../../types/options.js';
 import type {
   TableLocation,
@@ -22,7 +22,6 @@ import { resolveTableFilePath } from './resolveTableFilePath.js';
 export function createFsTableStore(options: FsDbAdapterOptions): TableStore {
   const directory = resolve(options.directory);
   const lock = {
-    staleMs: options.lockStaleMs ?? DEFAULT_LOCK_STALE_MS,
     timeoutMs: options.lockTimeoutMs ?? DEFAULT_LOCK_TIMEOUT_MS,
   };
 

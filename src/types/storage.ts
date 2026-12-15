@@ -29,3 +29,10 @@ export interface TableStore {
   ): Promise<TableResult<TResult>>;
   readTableAsync(location: TableLocation): Promise<TableResult<readonly DbRecord[]>>;
 }
+
+/*** Identity of the process that holds a table lock. */
+export interface LockOwner {
+  readonly host: string;
+  readonly pid: number;
+  readonly token: string;
+}

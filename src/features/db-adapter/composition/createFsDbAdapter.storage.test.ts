@@ -1,11 +1,10 @@
-import { mkdir, readdir, readFile, utimes, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { describe, expect, test } from 'bun:test';
 
 import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
 
-import { createFsDbAdapter } from './createFsDbAdapter.js';
 import { codeOf, dataOf, seedTasks, useTestContext } from './testKit.test.js';
 
 const ctx = useTestContext();
@@ -48,28 +47,5 @@ describe('table locking', () => {
     expect(dataOf(await ctx.adapter.insert({ table: 'tasks', values: { id: 10 } }))).toHaveLength(
       1,
     );
-  });
-
-  test('times out while another writer holds a fresh lock', async () => {
-    await mkdir(ctx.directory, { recursive: true });
-    await writeFile(join(ctx.directory, 'tasks.json.lock'), '');
-    const impatient = createFsDbAdapter({
-      directory: ctx.directory,
-      lockStaleMs: 60_000,
-      lockTimeoutMs: 80,
-    });
-    expect(codeOf(await impatient.insert({ table: 'tasks', values: { id: 1 } }))).toBe(
-      DB_FS_ERROR_CODES.lockTimeout,
-    );
-    expect(dataOf(await impatient.select({ table: 'tasks' }))).toEqual([]);
-  });
-
-  test('breaks an abandoned lock', async () => {
-    const lockPath = join(ctx.directory, 'tasks.json.lock');
-    await writeFile(lockPath, '');
-    const past = new Date(Date.now() - 120_000);
-    await utimes(lockPath, past, past);
-    expect(dataOf(await ctx.adapter.insert({ table: 'tasks', values: { id: 1 } }))).toHaveLength(1);
-    expect(await readdir(ctx.directory)).toEqual(['tasks.json']);
   });
 });

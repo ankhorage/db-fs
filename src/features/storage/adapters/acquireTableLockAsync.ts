@@ -1,4 +1,4 @@
-import { mkdir, open, rename, rm, stat } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -8,12 +8,15 @@ import { DB_FS_ERROR_CODES } from '../../../constants/errorCodes.js';
 import type { TableResult } from '../../../types/storage.js';
 import { dbFailure } from '../../../utils/dbFailure.js';
 
+import { createLockFileAsync } from './createLockFileAsync.js';
+import { releaseLockAsync } from './releaseLockAsync.js';
+import { removeAbandonedLockAsync } from './removeAbandonedLockAsync.js';
+
 interface LockOptions {
-  readonly staleMs: number;
   readonly timeoutMs: number;
 }
 
-/*** Take the exclusive writer lock of a table file, waiting for other writers up to the timeout. */
+/*** Take the exclusive writer lock of a table file, waiting for other writers up to the timeout. A held lock never expires by time alone; only the lock of a provably gone process is taken over. */
 export async function acquireTableLockAsync(
   filePath: string,
   options: LockOptions,
@@ -31,16 +34,17 @@ export async function acquireTableLockAsync(
   }
 }
 
-/*** Create the lock file exclusively; on contention break stale locks, otherwise back off and retry. */
+/*** Create the lock file exclusively; on contention take over an abandoned lock, otherwise back off and retry until the deadline. */
 async function attemptAsync(
   lockPath: string,
   options: LockOptions,
   deadline: number,
 ): Promise<TableResult<() => Promise<void>>> {
-  const created = await createLockFileAsync(lockPath);
-  if (created) return { data: () => rm(lockPath, { force: true }), ok: true };
-  if (await breakStaleLockAsync(lockPath, options.staleMs))
+  const owner = await createLockFileAsync(lockPath);
+  if (owner !== undefined) return { data: () => releaseLockAsync(lockPath, owner), ok: true };
+  if (await removeAbandonedLockAsync(lockPath)) {
     return await attemptAsync(lockPath, options, deadline);
+  }
   if (Date.now() >= deadline) {
     return dbFailure(
       DB_FS_ERROR_CODES.lockTimeout,
@@ -50,40 +54,4 @@ async function attemptAsync(
   // Jitter keeps competing writers from retrying in lockstep.
   await delay(5 + Math.random() * 15);
   return await attemptAsync(lockPath, options, deadline);
-}
-
-/*** Create the lock file with exclusive semantics; return `false` when another writer holds it. */
-async function createLockFileAsync(lockPath: string): Promise<boolean> {
-  try {
-    const handle = await open(lockPath, 'wx');
-    await handle.close();
-    return true;
-  } catch (error) {
-    if (isExistsError(error)) return false;
-    throw error;
-  }
-}
-
-/*** Remove a lock older than the stale threshold; return whether one was removed. */
-async function breakStaleLockAsync(lockPath: string, staleMs: number): Promise<boolean> {
-  const age = await stat(lockPath).then(
-    (info) => Date.now() - info.mtimeMs,
-    () => undefined,
-  );
-  if (age === undefined) return true; // The holder released it between our attempt and the check.
-  if (age < staleMs) return false;
-  // Renaming first makes sure only one waiter removes the abandoned lock.
-  const graveyard = `${lockPath}.stale.${process.pid}.${Date.now()}`;
-  return await rename(lockPath, graveyard).then(
-    async () => {
-      await rm(graveyard, { force: true });
-      return true;
-    },
-    () => true,
-  );
-}
-
-/*** Return whether an error reports that the file already exists. */
-function isExistsError(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'EEXIST';
 }
