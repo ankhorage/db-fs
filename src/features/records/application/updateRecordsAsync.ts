@@ -8,7 +8,7 @@ import { findDuplicateId } from '../domain/findDuplicateId.js';
 import { matchesFilters } from '../domain/matchesFilters.js';
 import { normalizeRecord } from '../domain/normalizeRecord.js';
 import { resolveTableLocation } from '../domain/resolveTableLocation.js';
-import { validateFilters } from '../domain/validateFilters.js';
+import { validateWriteFilters } from '../domain/validateWriteFilters.js';
 
 /*** Merge values into every matching record in one atomic write and return the updated records. */
 export async function updateRecordsAsync(
@@ -17,12 +17,8 @@ export async function updateRecordsAsync(
 ): Promise<TableResult<DbRecord[]>> {
   const location = resolveTableLocation(input);
   if (!location.ok) return location;
-  const invalid = validateFilters(input.filters);
+  const invalid = validateWriteFilters('update', input.filters);
   if (invalid !== undefined) return invalid;
-  // A scope is mandatory so that an accidental empty filter list cannot rewrite the whole table.
-  if (input.filters.length === 0) {
-    return dbFailure(DB_FS_ERROR_CODES.invalidInput, 'update requires at least one filter.');
-  }
   const values = normalizeRecord(input.values);
   if (!values.ok) return values;
 
