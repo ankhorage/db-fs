@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- 5c600a1: Open table files without following final symlinks and require a regular file. A symlinked table file, including a dangling one, is rejected with `db-fs/io-error` instead of being read or replaced, and a dangling symlink is no longer treated as a missing table.
+
 ## 0.2.0
 
 ### Minor Changes

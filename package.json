@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/db-fs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Filesystem-backed JSON DbAdapter for the Ankhorage db contract.",
   "keywords": [
     "adapter",

@@ -138,6 +138,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts">
+      src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/db-adapter/composition/createFsDbAdapter.ts">
       src/features/db-adapter/composition/createFsDbAdapter.ts
       <small>3 functions</small>
@@ -260,7 +265,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/storage/adapters/readTableFileAsync.ts">
       src/features/storage/adapters/readTableFileAsync.ts
-      <small>3 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/storage/adapters/releaseLockAsync.ts">
@@ -294,7 +299,7 @@
       <div class="summary">
         <div><strong>3</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>41</strong><span class="muted">modules</span></div>
+        <div><strong>42</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -339,6 +344,11 @@
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts src/constants/errorCodes.ts src/features/db-adapter/composition/testKit.test.ts">
     <h3>src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/errorCodes.ts</code>, <code>src/features/db-adapter/composition/testKit.test.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts src/constants/errorCodes.ts src/features/db-adapter/composition/testKit.test.ts">
+    <h3>src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/constants/errorCodes.ts</code>, <code>src/features/db-adapter/composition/testKit.test.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
@@ -648,6 +658,10 @@ nulls and missing fields places them last in ascending order.</p>
   package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_constants_errorCodes_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
+  package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_constants_errorCodes_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_deleteRecordsAsync_ts
@@ -846,6 +860,10 @@ nulls and missing fields places them last in ascending order.</p>
   package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_constants_errorCodes_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
+  package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_constants_errorCodes_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   package__ankhorage_db_fs -.-&gt; module_src_features_db_adapter_composition_createFsDbAdapter_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_deleteRecordsAsync_ts
@@ -1020,6 +1038,7 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_locking_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.query.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts&quot;]
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_write_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.write.test.ts&quot;]
   module_src_features_db_adapter_composition_testKit_test_ts[&quot;src/features/db-adapter/composition/testKit.test.ts&quot;]
@@ -1070,6 +1089,8 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_constants_errorCodes_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_constants_errorCodes_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_deleteRecordsAsync_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_findRecordByIdAsync_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_insertRecordsAsync_ts
@@ -1175,6 +1196,7 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_locking_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.query.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts&quot;]
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_write_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.write.test.ts&quot;]
   module_src_features_db_adapter_composition_testKit_test_ts[&quot;src/features/db-adapter/composition/testKit.test.ts&quot;]
@@ -1225,6 +1247,8 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_constants_errorCodes_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_constants_errorCodes_ts
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts --&gt; module_src_features_db_adapter_composition_testKit_test_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_deleteRecordsAsync_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_findRecordByIdAsync_ts
   module_src_features_db_adapter_composition_createFsDbAdapter_ts --&gt; module_src_features_records_application_insertRecordsAsync_ts
@@ -1332,6 +1356,7 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_locking_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.query.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts&quot;]
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_write_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.write.test.ts&quot;]
   module_src_features_db_adapter_composition_testKit_test_ts[&quot;src/features/db-adapter/composition/testKit.test.ts&quot;]
@@ -1384,6 +1409,7 @@ nulls and missing fields places them last in ascending order.</p>
   module_src_features_db_adapter_composition_createFsDbAdapter_locking_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.locking.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_query_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.query.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_storage_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts&quot;]
+  module_src_features_db_adapter_composition_createFsDbAdapter_symlink_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.ts&quot;]
   module_src_features_db_adapter_composition_createFsDbAdapter_write_test_ts[&quot;src/features/db-adapter/composition/createFsDbAdapter.write.test.ts&quot;]
   module_src_features_db_adapter_composition_testKit_test_ts[&quot;src/features/db-adapter/composition/testKit.test.ts&quot;]
@@ -1482,6 +1508,19 @@ nulls and missing fields places them last in ascending order.</p>
       <article class="item" data-search="count src/features/db-adapter/composition/createFsDbAdapter.query.test.ts ">
     <h3>count</h3>
     <p class="muted"><code>src/features/db-adapter/composition/createFsDbAdapter.query.test.ts:66:11</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-db-adapter-composition-createfsdbadapter-symlink-test-ts" class="view" data-view="src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts</h2>
+      <article class="item" data-search="linkToValidTable src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts ">
+    <h3>linkToValidTable</h3>
+    <p class="muted"><code>src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts:15:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="linkToMissingTarget src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts ">
+    <h3>linkToMissingTarget</h3>
+    <p class="muted"><code>src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts:24:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -1797,17 +1836,25 @@ nulls and missing fields places them last in ascending order.</p>
   </section><section id="view-src-features-storage-adapters-readtablefileasync-ts" class="view" data-view="src/features/storage/adapters/readTableFileAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/storage/adapters/readTableFileAsync.ts</h2>
-      <article class="item" data-search="readTableFileAsync src/features/storage/adapters/readTableFileAsync.ts Read a table file as a record list; a missing file is an empty table and bad content is corrupt.">
+      <article class="item" data-search="readTableFileAsync src/features/storage/adapters/readTableFileAsync.ts Read a table file as a record list; a missing file is an empty table, a symlink or non-regular file is refused and bad content is corrupt.">
     <h3>readTableFileAsync</h3>
-    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:13:1</code></p>
-    <p>Read a table file as a record list; a missing file is an empty table and bad content is corrupt.</p>
+    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:14:1</code></p>
+    <p>Read a table file as a record list; a missing file is an empty table, a symlink or non-regular file is refused and bad content is corrupt.</p>
+</article><article class="item" data-search="readRegularFileAsync src/features/storage/adapters/readTableFileAsync.ts Open the path without following a final symlink, require a regular file and read its text.">
+    <h3>readRegularFileAsync</h3>
+    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:42:1</code></p>
+    <p>Open the path without following a final symlink, require a regular file and read its text.</p>
+</article><article class="item" data-search="isSymlinkError src/features/storage/adapters/readTableFileAsync.ts Whether the error reports a refused symlink (`ELOOP`; some platforms report `EMLINK`).">
+    <h3>isSymlinkError</h3>
+    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:56:1</code></p>
+    <p>Whether the error reports a refused symlink (`ELOOP`; some platforms report `EMLINK`).</p>
 </article><article class="item" data-search="parseTable src/features/storage/adapters/readTableFileAsync.ts Parse the file content, which must be a JSON array of records.">
     <h3>parseTable</h3>
-    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:33:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:62:1</code></p>
     <p>Parse the file content, which must be a JSON array of records.</p>
 </article><article class="item" data-search="parseJson src/features/storage/adapters/readTableFileAsync.ts Parse JSON text, returning `undefined` for invalid JSON.">
     <h3>parseJson</h3>
-    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:45:1</code></p>
+    <p class="muted"><code>src/features/storage/adapters/readTableFileAsync.ts:74:1</code></p>
     <p>Parse JSON text, returning `undefined` for invalid JSON.</p>
 </article>
     </section>

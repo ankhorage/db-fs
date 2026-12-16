@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.2.1",
       "color": "cb3837"
     },
     {
@@ -137,6 +137,15 @@
     },
     {
       "path": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/errorCodes.ts",
+        "src/features/db-adapter/composition/testKit.test.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/constants/errorCodes.ts",
@@ -694,6 +703,28 @@
       }
     },
     {
+      "name": "linkToValidTable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "linkToMissingTarget",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
       "name": "createFsDbAdapter",
       "description": "Create a `DbAdapter` that persists every table as a JSON file inside a directory.\n\nReads see a consistent snapshot. Every write holds an exclusive per-table lock, applies its\nchange to the freshly read table and replaces the file atomically, so concurrent writers from\nthis or other processes never lose each other's updates. A held lock never expires by time alone and is released only by\nits owner; the lock of a crashed process on the same host is taken over only when the process is\nprovably gone, otherwise waiting writers fail with `db-fs/lock-timeout`.\n\nCapabilities: `returning` is supported because every write returns the affected records.\n`transactions` and `realtime` are not supported and are therefore not declared.\n\nContract decisions: filters are combined with AND on top-level fields; `update` and `delete`\nrequire at least one filter; `insert` rejects a record whose `id` already exists; ordering by\nnulls and missing fields places them last in ascending order.",
       "see": [],
@@ -1179,12 +1210,34 @@
     },
     {
       "name": "readTableFileAsync",
-      "description": "Read a table file as a record list; a missing file is an empty table and bad content is corrupt.",
+      "description": "Read a table file as a record list; a missing file is an empty table, a symlink or non-regular file is refused and bad content is corrupt.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
-        "line": 13,
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRegularFileAsync",
+      "description": "Open the path without following a final symlink, require a regular file and read its text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSymlinkError",
+      "description": "Whether the error reports a refused symlink (`ELOOP`; some platforms report `EMLINK`).",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
+        "line": 56,
         "column": 1
       }
     },
@@ -1195,7 +1248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
-        "line": 33,
+        "line": 62,
         "column": 1
       }
     },
@@ -1206,7 +1259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/storage/adapters/readTableFileAsync.ts",
-        "line": 45,
+        "line": 74,
         "column": 1
       }
     },
@@ -1393,6 +1446,16 @@
         "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts",
         "toPath": "src/features/db-adapter/composition/testKit.test.ts",
         "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toPath": "src/constants/errorCodes.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toPath": "src/features/db-adapter/composition/testKit.test.ts",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
       },
       {
         "fromPath": "src/features/db-adapter/composition/createFsDbAdapter.ts",
@@ -2271,6 +2334,126 @@
         "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.storage.test.ts"
       },
       {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "useTestContext",
+        "callExpression": "useTestContext",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "linkToValidTable",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "linkToValidTable",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "linkToValidTable",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "linkToMissingTarget",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "linkToMissingTarget",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "linkToValidTable",
+        "callExpression": "linkToValidTable",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "codeOf",
+        "callExpression": "codeOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "linkToMissingTarget",
+        "callExpression": "linkToMissingTarget",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "readlink",
+        "callExpression": "readlink",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "seedTasks",
+        "callExpression": "seedTasks",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts",
+        "toSymbol": "dataOf",
+        "callExpression": "dataOf",
+        "sourcePath": "src/features/db-adapter/composition/createFsDbAdapter.symlink.test.ts"
+      },
+      {
         "fromSymbol": "createFsDbAdapter",
         "toSymbol": "createFsTableStore",
         "callExpression": "createFsTableStore",
@@ -3010,8 +3193,14 @@
       },
       {
         "fromSymbol": "readTableFileAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
+        "toSymbol": "readRegularFileAsync",
+        "callExpression": "readRegularFileAsync",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readTableFileAsync",
+        "toSymbol": "dbFailure",
+        "callExpression": "dbFailure",
         "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
       },
       {
@@ -3022,8 +3211,8 @@
       },
       {
         "fromSymbol": "readTableFileAsync",
-        "toSymbol": "dbFailure",
-        "callExpression": "dbFailure",
+        "toSymbol": "isSymlinkError",
+        "callExpression": "isSymlinkError",
         "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
       },
       {
@@ -3036,6 +3225,12 @@
         "fromSymbol": "readTableFileAsync",
         "toSymbol": "parseTable",
         "callExpression": "parseTable",
+        "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
+      },
+      {
+        "fromSymbol": "readRegularFileAsync",
+        "toSymbol": "open",
+        "callExpression": "open",
         "sourcePath": "src/features/storage/adapters/readTableFileAsync.ts"
       },
       {
